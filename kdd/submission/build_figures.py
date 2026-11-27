@@ -13,23 +13,34 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 8,
                      'pdf.fonttype': 42, 'ps.fonttype': 42,
                      'axes.spines.top': False, 'axes.spines.right': False})
 (HERE / 'figures').mkdir(exist_ok=True)
-with (HERE / 'data/real_dynamics_certificates.csv').open() as f:
-    rows = [r for r in csv.DictReader(f) if r['noise']=='gauss' and r['policy']=='sp']
-fig, axes = plt.subplots(2,1, figsize=(3.35,3.35), layout='constrained')
-colors = {'iid':'#b74a40', 'known':'#226384', 'fitted':'#608942'}
-labels = {'iid':'IID', 'known':'Known model', 'fitted':'Fitted model'}
+# Coverage and cost on the Wikipedia-calibrated worlds: 200 worlds per cell, rerun on
+# 26 November 2026 (OVERNIGHT_2026-11-26/code/e1_certs_real.py). The October snapshot
+# data/real_dynamics_certificates.csv (100 worlds, three learners) is kept for reference.
+with (HERE / 'data/real_dynamics_certificates_2026_11_26.csv').open() as f:
+    rows = [r for r in csv.DictReader(f) if r['policy']=='sp']
+series = [('known','iid','IID','#257de0','o'),
+          ('known','lrv','IID, long-run variance','#f47230','s'),
+          ('known','plugin','Scalar nuisance (B1$\'\'$)','#00b894','^'),
+          ('known','ell','Ellipsoid, ridge prior','#f2a600','D'),
+          ('known','ms','Multi-scale, known model','#ee7fac','v'),
+          ('fitted','ms','Multi-scale, fitted model','#008a17','P')]
+fig, axes = plt.subplots(2,1, figsize=(3.35,3.9), layout='constrained')
+step = 0.14
 for k in (5,10):
-    for j,m in enumerate(('iid','known','fitted')):
-        row = next(r for r in rows if int(r['budget'])==k and r['learner']==m)
-        x = (0 if k==5 else 1) + (j-1)*0.22
+    for j,(model,cert,label,color,marker) in enumerate(series):
+        row = next(r for r in rows if int(r['budget'])==k and r['model']==model and r['cert']==cert)
+        x = (0 if k==5 else 1) + (j-2.5)*step
         y = float(row['failure_rate'])*100
         err = [[y-float(row['ci_low'])*100],[float(row['ci_high'])*100-y]]
-        axes[0].errorbar(x,y,yerr=err,color=colors[m],fmt='o',ms=4,capsize=2,
-                         label=labels[m] if k==5 else None)
-        axes[1].bar(x,float(row['mean_regret']),width=0.19,color=colors[m])
-axes[0].set(ylabel='Runs with violations (%)',ylim=(-3,106))
-axes[0].legend(loc='upper left', frameon=False)
-axes[1].set(ylabel='Cumulative mean regret',ylim=(0,560))
+        axes[0].errorbar(x,y,yerr=err,color=color,fmt=marker,ms=4,capsize=2,lw=1,
+                         label=label if k==5 else None)
+        m, se = float(row['mean_regret']), float(row['regret_se'])
+        axes[1].bar(x,m,width=step-0.025,color=color)
+        axes[1].errorbar(x,m,yerr=1.96*se,color='#191919',fmt='none',capsize=1.5,lw=0.8)
+axes[0].set(ylabel='Runs with violations (%)',ylim=(-4,106))
+axes[1].set(ylabel='Cumulative mean regret')
+fig.legend(*axes[0].get_legend_handles_labels(), loc='outside upper center', ncols=2, frameon=False,
+           handletextpad=0.3, columnspacing=1.0)
 for ax in axes:
     ax.set_xticks([0,1],['Slate size 5','Slate size 10'])
     ax.grid(axis='y',alpha=.18); ax.set_axisbelow(True)

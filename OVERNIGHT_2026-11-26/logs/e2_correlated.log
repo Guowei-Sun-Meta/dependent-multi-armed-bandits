@@ -1,0 +1,48 @@
+8800 runs
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: divide by zero encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: overflow encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: invalid value encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: divide by zero encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: overflow encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: invalid value encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: divide by zero encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: overflow encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:72: RuntimeWarning: invalid value encountered in matmul
+  self.S0 = X - alpha * X @ X       # J^-1 G J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: divide by zero encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: overflow encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+/Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/code/e1_certs_real.py:73: RuntimeWarning: invalid value encountered in matmul
+  self.S1 = X @ M0 @ X              # J^-1 M0 J^-1
+400/8800 455s
+800/8800 556s
+1200/8800 1271s
+1600/8800 1725s
+2000/8800 1808s
+2400/8800 3100s
+2800/8800 5266s
+3200/8800 7561s
+3600/8800 13471s
+4000/8800 14523s
+4400/8800 17789s
+4800/8800 19918s
+5200/8800 19960s
+5600/8800 23251s
+6000/8800 25288s
+6400/8800 26267s
+6800/8800 27461s
+7200/8800 28727s
+7600/8800 29932s
+8000/8800 30099s
+8400/8800 30148s
+8800/8800 30222s
+done 30222s -> /Users/qian/Documents/research/dependent-multi-armed-bandits/OVERNIGHT_2026-11-26/results/e2_runs_correlated.csv

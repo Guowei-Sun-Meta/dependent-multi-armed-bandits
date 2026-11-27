@@ -19,3 +19,13 @@ The CISS audience is information theory, signal processing and statistical infer
 3. **Evidence compressed** to one section: the KuaiRec certificate table (7 rows of 12), Fig. 1 (rejectability), one sentence on Setting B, the OBD simulator in one paragraph, Wikipedia inflation, Fig. 2 (coverage on calibrated worlds), and the chronological KuaiRec result in one paragraph. Dropped: the OBD table and actual-log pilot, the linear and hybrid feature baselines, the mechanism checks and factorial screen, the chronological policy table and Fig. on paired controls, the Wikipedia policy panels, the scalar nuisance construction, and all appendices.
 4. **Related work** cut to one paragraph, with the CISS papers that matter to this audience: graph bandits on movement graphs, graph-signal smoothness priors, the innovation representation, expected-versus-observed Fisher information, misspecified Cramér–Rao and Barankin bounds, and particle Thompson sampling.
 5. **Dropped:** the practitioner rules, the data and licensing statement, and the reproducibility statement. Add a one-line data statement back if the page budget allows.
+
+## Changes on 26–27 November 2026 (overnight run)
+
+Kept in step with the KDD draft; see [OVERNIGHT_2026-11-26/PROGRESS.md](../../OVERNIGHT_2026-11-26/PROGRESS.md). The build is 6 pages, with about half of page 6 free.
+
+1. New Proposition 2 (independent AR(1) arms: per-pull information at least (1 − φ)²/(q + r), scalar certificate, logarithmic mean regret), with a proof sketch. Temporal inflation and the exact AR(2) schedule comparison are now Propositions 3 and 4.
+2. The multi-scale mixture certificate is stated after Theorem 3.
+3. "Coverage on calibrated worlds" uses the 200-world rerun and names which certificate each number comes from (the earlier text attributed the 0/100 result to the ellipsoid, which had not been run as a policy). Fig. 2 is the KDD figure, copied.
+4. A sentence on why inflating the iid radius is not a repair (the independent-arm scaling test).
+5. Abstract and conclusion updated to match.

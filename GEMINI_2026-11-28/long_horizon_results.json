@@ -1,0 +1,210 @@
+[
+  {
+    "model": "known",
+    "policy": "sp",
+    "n_worlds": 20,
+    "violations": 0,
+    "checkpoints": {
+      "365": {
+        "mean_regret": 163.14759517256735,
+        "se_regret": 5.204264324413157,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.292713379255416,
+        "sep_rate": 0.0
+      },
+      "730": {
+        "mean_regret": 202.6488776854091,
+        "se_regret": 6.61615524150446,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.20294449217268676,
+        "sep_rate": 0.0
+      },
+      "1095": {
+        "mean_regret": 229.2391615185126,
+        "se_regret": 6.998252252456881,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.1645096186761329,
+        "sep_rate": 0.1
+      },
+      "1460": {
+        "mean_regret": 251.72193937164297,
+        "se_regret": 7.119547624797069,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.14236887767082312,
+        "sep_rate": 0.35
+      },
+      "2190": {
+        "mean_regret": 290.45140839522753,
+        "se_regret": 7.372137810166419,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.11366608905144977,
+        "sep_rate": 0.85
+      },
+      "2920": {
+        "mean_regret": 314.5642564477101,
+        "se_regret": 8.044966865840943,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.09685398824787707,
+        "sep_rate": 1.0
+      }
+    },
+    "sep_count": 20,
+    "median_sep_day": 1556.0
+  },
+  {
+    "model": "known",
+    "policy": "se",
+    "n_worlds": 20,
+    "violations": 0,
+    "checkpoints": {
+      "365": {
+        "mean_regret": 450.9497983962277,
+        "se_regret": 2.4242983692123237,
+        "mean_active": 17.25,
+        "mean_contrast_hw": 0.33164918058761295,
+        "sep_rate": 0.0
+      },
+      "730": {
+        "mean_regret": 687.0355901695258,
+        "se_regret": 8.992873972551095,
+        "mean_active": 10.7,
+        "mean_contrast_hw": 0.22644059356175178,
+        "sep_rate": 0.0
+      },
+      "1095": {
+        "mean_regret": 828.2457935882796,
+        "se_regret": 12.021122696119187,
+        "mean_active": 9.5,
+        "mean_contrast_hw": 0.18213664588296946,
+        "sep_rate": 0.0
+      },
+      "1460": {
+        "mean_regret": 939.453605009044,
+        "se_regret": 13.114978274616147,
+        "mean_active": 8.7,
+        "mean_contrast_hw": 0.1557130857200934,
+        "sep_rate": 0.15
+      },
+      "2190": {
+        "mean_regret": 1101.8089555123167,
+        "se_regret": 11.850940327428788,
+        "mean_active": 8.0,
+        "mean_contrast_hw": 0.12173262343179281,
+        "sep_rate": 0.75
+      },
+      "2920": {
+        "mean_regret": 1249.037742196735,
+        "se_regret": 11.83608575148748,
+        "mean_active": 8.0,
+        "mean_contrast_hw": 0.10324368628712696,
+        "sep_rate": 1.0
+      }
+    },
+    "sep_count": 20,
+    "median_sep_day": 1844.0
+  },
+  {
+    "model": "fitted",
+    "policy": "sp",
+    "n_worlds": 20,
+    "violations": 0,
+    "checkpoints": {
+      "365": {
+        "mean_regret": 118.69578802555486,
+        "se_regret": 5.457677981617861,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.2294918794598718,
+        "sep_rate": 0.0
+      },
+      "730": {
+        "mean_regret": 145.97687397146382,
+        "se_regret": 6.587093117393245,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.16095112108866394,
+        "sep_rate": 0.25
+      },
+      "1095": {
+        "mean_regret": 165.84001807978854,
+        "se_regret": 6.748507982260898,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.13031744127162284,
+        "sep_rate": 0.6
+      },
+      "1460": {
+        "mean_regret": 180.05868853610247,
+        "se_regret": 7.779349407562673,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.11093488088255823,
+        "sep_rate": 0.85
+      },
+      "2190": {
+        "mean_regret": 205.73169144332672,
+        "se_regret": 8.24184847642784,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.08904850003947432,
+        "sep_rate": 1.0
+      },
+      "2920": {
+        "mean_regret": 223.290341058578,
+        "se_regret": 8.843613253040141,
+        "mean_active": 30.0,
+        "mean_contrast_hw": 0.07671033507099966,
+        "sep_rate": 1.0
+      }
+    },
+    "sep_count": 20,
+    "median_sep_day": 1000.5
+  },
+  {
+    "model": "fitted",
+    "policy": "se",
+    "n_worlds": 20,
+    "violations": 0,
+    "checkpoints": {
+      "365": {
+        "mean_regret": 377.8128608452872,
+        "se_regret": 8.79450385898647,
+        "mean_active": 11.7,
+        "mean_contrast_hw": 0.258118873517294,
+        "sep_rate": 0.0
+      },
+      "730": {
+        "mean_regret": 534.9098012721719,
+        "se_regret": 16.75188089411303,
+        "mean_active": 9.6,
+        "mean_contrast_hw": 0.178313645948238,
+        "sep_rate": 0.1
+      },
+      "1095": {
+        "mean_regret": 643.6925023784622,
+        "se_regret": 20.41195358642338,
+        "mean_active": 8.5,
+        "mean_contrast_hw": 0.14128008953331087,
+        "sep_rate": 0.45
+      },
+      "1460": {
+        "mean_regret": 725.2288762464178,
+        "se_regret": 22.172985492424196,
+        "mean_active": 8.05,
+        "mean_contrast_hw": 0.11931845240492493,
+        "sep_rate": 0.8
+      },
+      "2190": {
+        "mean_regret": 875.5527836270337,
+        "se_regret": 24.338773506672297,
+        "mean_active": 8.0,
+        "mean_contrast_hw": 0.09511495413816057,
+        "sep_rate": 1.0
+      },
+      "2920": {
+        "mean_regret": 1018.3666208170958,
+        "se_regret": 24.93479097182599,
+        "mean_active": 7.85,
+        "mean_contrast_hw": 0.08163869596008137,
+        "sep_rate": 1.0
+      }
+    },
+    "sep_count": 20,
+    "median_sep_day": 1135.5
+  }
+]

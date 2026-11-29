@@ -1,0 +1,27 @@
+%% Additive Appendix F table for kdd/submission/main.tex (Gemini 2026-11-28).
+%% Source: OVERNIGHT_2026-11-26/results/tables_e2.md (correlated shocks, 100 seeds per cell, T=5,000).
+\begin{table}[t]
+  \caption{Controlled toy with \textbf{correlated shocks} (20 arms in 4 components,
+  AR(1), $T=5{,}000$, 100 seeds per cell). Mean regret ($\pm 1.96$\,SE) and
+  upper-bound / any-bound violation counts (out of 100) for SP-UCB, plus best-arm
+  drops under successive elimination (SE). Mirrors the independent-shock appendix table.}
+  \label{tab:e2-correlated}
+  \small
+  \setlength{\tabcolsep}{2.2pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{llcccccc}
+    \toprule
+    (Burst, $\phi$) & iid & LRV iid & B1$''$ & Multi-scale & KTS & D-UCB & SE iid best drop \\
+    \midrule
+    (1, 0.0)   & $356 \pm 16$ & $356 \pm 16$ & $\mathbf{295} \pm 14$ & $545 \pm 17$ & $403 \pm 15$ & $1039 \pm 7$ & 0/100 \\
+    (1, 0.5)   & $483 \pm 19$ & $657 \pm 18$ & $\mathbf{390} \pm 22$ & $623 \pm 17$ & $410 \pm 17$ & $1034 \pm 8$ & 0/100 \\
+    (1, 0.9)   & $682 \pm 29$ & $921 \pm 17$ & $635 \pm 30$ & $714 \pm 30$ & $\mathbf{502} \pm 29$ & $1031 \pm 11$ & 0/100 \\
+    (1, 0.97)  & $758 \pm 42$ & $1033 \pm 15$ & $824 \pm 50$ & $759 \pm 39$ & $\mathbf{646} \pm 40$ & $1045 \pm 13$ & 0/100 \\
+    \midrule
+    (25, 0.0)  & $359 \pm 14$ & $359 \pm 14$ & $\mathbf{307} \pm 13$ & $566 \pm 15$ & $439 \pm 15$ & $1155 \pm 6$ & 0/100 \\
+    (25, 0.5)  & $387 \pm 21$ & $591 \pm 21$ & $474 \pm 22$ & $782 \pm 17$ & $662 \pm 18$ & $1153 \pm 7$ & 0/100 \\
+    (25, 0.9)  & $599 \pm 78$ & $940 \pm 25$ & $786 \pm 35$ & $977 \pm 18$ & $906 \pm 28$ & $1150 \pm 7$ & 33/100 \\
+    (25, 0.97) & $745 \pm 96$ & $1033 \pm 19$ & $889 \pm 43$ & $1000 \pm 23$ & $970 \pm 30$ & $1148 \pm 7$ & 72/100 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

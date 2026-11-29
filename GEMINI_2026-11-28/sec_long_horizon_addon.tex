@@ -1,0 +1,44 @@
+%% Additive Appendix F subsection for kdd/submission/main.tex (Gemini 2026-11-28).
+%% Source: GEMINI_2026-11-28/long_horizon_results.md (20 worlds, T=2,920 days, slate k=5).
+\paragraph{Longer-horizon separation of the top two articles.}
+At two years ($T=730$), the multi-scale certificate eliminates two-thirds of
+arms under successive elimination (SE) but leaves the top-two contrast
+half-width above the true gap ($0.203$ vs.\ $0.135$). Extending the
+Wikipedia-calibrated world to eight years ($T=2{,}920$, 20 worlds, slate $k=5$,
+Table~\ref{tab:long-horizon}) shows that the multi-scale certificate certifies
+separation of the best and second-best article in 20/20 worlds with 0/20
+violations: median separation occurs at day 1{,}556 (4.3 years) for SP-UCB and
+day 1{,}844 (5.1 years) for SE under the known AR(7) model, and day 1{,}001
+(2.7 years) / day 1{,}136 (3.1 years) under the fitted model, while SE narrows
+the active set to 7.8--8.0 of 30 articles.
+
+\begin{table}[t]
+  \caption{Longer-horizon separation on Wikipedia-calibrated worlds
+  (multi-scale certificate, slate $k=5$, 20 worlds; true best--second gap $0.135$;
+  0/20 violations in every cell). Half-width is the mean contrast radius
+  $\mathrm{rad}(e_{\text{best}}-e_{\text{2nd}})$.}
+  \label{tab:long-horizon}
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{llcccc}
+    \toprule
+    Model / Policy & Horizon & Regret ($\pm 1.96$\,SE) & Active & Half-width & Separated \\
+    \midrule
+    \multirow{3}{*}{Known / SP}
+    & 2 yr (730\,d)   & $202.6 \pm 13.0$ & 30.0 & 0.203 & 0\% \\
+    & 4 yr (1460\,d)  & $251.7 \pm 14.0$ & 30.0 & 0.142 & 35\% \\
+    & 8 yr (2920\,d)  & $314.6 \pm 15.8$ & 30.0 & 0.097 & 100\% \\
+    \midrule
+    \multirow{3}{*}{Known / SE}
+    & 2 yr (730\,d)   & $687.0 \pm 17.6$ & 10.7 & 0.226 & 0\% \\
+    & 4 yr (1460\,d)  & $939.5 \pm 25.7$ &  8.7 & 0.156 & 15\% \\
+    & 8 yr (2920\,d)  & $1249.0 \pm 23.2$ & 8.0 & 0.103 & 100\% \\
+    \midrule
+    \multirow{3}{*}{Fitted / SP}
+    & 2 yr (730\,d)   & $146.0 \pm 12.9$ & 30.0 & 0.161 & 25\% \\
+    & 4 yr (1460\,d)  & $180.1 \pm 15.2$ & 30.0 & 0.111 & 85\% \\
+    & 8 yr (2920\,d)  & $223.3 \pm 17.3$ & 30.0 & 0.077 & 100\% \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

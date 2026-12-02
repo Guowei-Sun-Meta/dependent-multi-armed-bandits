@@ -1,0 +1,14 @@
+policy,graph,param,mean_regret,ratio_to_ts_ind,ratio_ts_ci95_lo,ratio_ts_ci95_hi,ratio_to_klucb_ind
+ts_ind,-,-,35636.1,1.0,1.0,1.0,0.934
+ts_one,-,-,40366.0,1.133,1.119,1.147,1.058
+klucb_ind,-,-,38144.9,1.07,1.067,1.074,1.0
+graph_ts,complete,10.0,19739.9,0.554,0.541,0.567,0.517
+graph_ts,U-social,10.0,27654.1,0.776,0.754,0.798,0.725
+graph_ts,U-social~rewired,10.0,28629.3,0.803,0.79,0.817,0.751
+graph_ts,U-colisten,10.0,17526.1,0.492,0.477,0.507,0.459
+graph_ts,U-tag,10.0,25242.9,0.708,0.687,0.73,0.662
+sp_klucb_user,U-social,oracle,34367.6,0.964,0.958,0.971,0.901
+sp_klucb_user,U-social~rewired,oracle,35623.3,1.0,0.994,1.005,0.934
+sp_klucb_user,U-social,cal90,38255.3,1.073,1.068,1.079,1.003
+sp_klucb_user,U-social,none,45558.2,1.278,1.265,1.292,1.194
+sp_klucb_user,U-colisten,oracle,32261.5,0.905,0.897,0.914,0.846

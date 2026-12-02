@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-13",
+  "date": "2026-12-01",
   "sources_sha256": {
     "experiments/report_2026_10_11/results/overnight_comparisons.csv": "68bc56f30dc8646fab71f84ac523e905331af95df8b1f574aa47f3effab8ebf6",
     "experiments/report_2026_10_11/results/real_panel_baselines.csv": "3af7045b71bf95d724b278b060f0a78e0be33b37ff44279e5e3c9bbad22e8ca5",
@@ -22,7 +22,14 @@
     "experiments/oct12_baselines/results/lin_setting_a_tuned.json": "86ead05fbc9f0885b1cdfaa38cad797335b0f5352ada94acfb330ef41f4d553a",
     "experiments/oct12_baselines/results/lin_setting_a_tuning.csv": "4f96ea02f95bf0bfe8d4a13fb337ff7bc3032d5f5c418cda5e84e053aa473b27",
     "experiments/oct10_evening/results/setting_a2/setting_a2_runs_120x3.csv": "789f10d95587b07f0c7f28d14816bebb7a956140a5368e996e741992eb66b264",
-    "experiments/oct12_baselines/results/gbm_daily_runs.csv": "eba226f3881a67478056ac69c32208133857673507b41fb4ae38ca9fd8578557"
+    "experiments/oct12_baselines/results/gbm_daily_runs.csv": "eba226f3881a67478056ac69c32208133857673507b41fb4ae38ca9fd8578557",
+    "kdd/submission/data/real_dynamics_certificates_2026_11_26.csv": "4e5f04f119077c38a3f2753fc9a32fc20532cdf6f602c2745684c9eec40c8c3b",
+    "kdd/submission/data/predictable_contrast_200w.csv": "977c7a184417719139e72b91df15ed31cfdc1820c9027ee07278c60209b3cbf8",
+    "kdd/submission/data/lastfm_setting_b.csv": "586b682755e3d5ae4eccd9e36a2be3fdbefb9f8ab38f52fdaeef59cde1812ac8",
+    "GEMINI_2026-12-01/predictable_contrast_results.json": "d28cc6ba9021b75aad8b909f14d9c05b6856cdcb9f0a5958502fd201c61b0424",
+    "experiments/lastfm/results/alignment_summary.csv": "840b5a2efece7605bf8b244e4fd67ed62d4cc70061642dd8b0fe92e0f21e685c",
+    "experiments/lastfm/results/setting_b_runs.csv": "4dbd516854441ddabde778a3dc7325bf8a5b96b862261680c7e1387b6c3fb09e",
+    "experiments/lastfm/results/setting_b_summary.csv": "586b682755e3d5ae4eccd9e36a2be3fdbefb9f8ab38f52fdaeef59cde1812ac8"
   },
-  "scope": "Manuscript numbers recomputed from the completed experiment snapshot, plus the 13 October linear and hybrid feature baselines (experiments/oct12_baselines)."
+  "scope": "Manuscript numbers recomputed from the completed experiment snapshot, including 200-world Wikipedia certificate & predictable-contrast confirmations and 8-instance HetRec 2011 Last.fm alignment & Setting B benchmarks (1 December 2026)."
 }

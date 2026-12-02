@@ -1,0 +1,51 @@
+%% Additive Appendix F subsections, figure & tables for kdd/submission/main.tex (Gemini 2026-12-01).
+%% Sources: GEMINI_2026-12-01/predictable_contrast_results.json (200 worlds) and experiments/lastfm/results/summary.json (8 instances).
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figures/pred_lastfm.pdf}
+\caption{Predictable contrast certificates on 200 Wikipedia-calibrated worlds ($N=30$, slate $k=5$, $\delta=0.05$) and multi-user graph pooling on HetRec 2011 Last.fm ($n=250$ held-out users, $K=100$ artists, $T=75{,}000$, 8 instances). (a) Predictable residual-steering contrasts (Proposition~\ref{prop:pred}, B1$'''$) push the top-two standard-error multiplier strictly below the fixed-sample 30-dimensional all-direction floor $(\chi^2_{30,0.95})^{1/2}=6.62$. (b) Share of worlds with certified top-two separation (95\% Wilson bars), cutting median separation time by 42\% under both known and fitted AR(7) dynamics. (c) Last.fm Setting B aggregate regret relative to per-user Beta TS ($\pm1.96$ paired instance SE; vertical lines mark per-user TS at $1.0$ and population empirical-Bayes shrinkage at $0.554$).}\label{fig:pred-lastfm}
+\end{figure*}
+
+\paragraph{Predictable contrast certificates: 200-world confirmation breaking the $\sqrt{N}$ floor.}
+Proposition~\ref{prop:pred} avoids the $\Omega(\sqrt{N})$ post-hoc GLS penalty~\cite{lattimore2023lower} over a finite contrast set $\mathcal V$. On the 20-arm correlated-shocks AR(1) toy (20 seeds, $T=5{,}000$, $|\mathcal V|=24$), standalone predictable contrasts have 0/20 two-sided violations in all eight $(\text{burst},\varphi)$ cells and eliminate the $\sqrt{N}$ gap at low and moderate persistence: mean regret at $b=1$ is $306.7\pm 33.2$ ($\varphi=0$), $367.8\pm 49.9$ ($\varphi=0.5$), $588.0\pm 85.3$ ($\varphi=0.9$) and $810.9\pm 149.0$ ($\varphi=0.97$), improving on both B1$''$ ($390$, $635$) and the multi-scale ellipsoid ($623$, $714$) at $\varphi\in\{0.5,0.9\}$ (burst-25 regrets: $320.8$, $478.0$, $801.9$, $908.3$). Across 200 independent 30-article Wikipedia-calibrated worlds (slate $k=5$, $|\mathcal V|=471$ covering all arms, components and 435 undirected pairs simultaneously; Figure~\ref{fig:pred-lastfm}a--b, Table~\ref{tab:pred-contrast}), intersecting Proposition~\ref{prop:ms} and Proposition~\ref{prop:pred} ($\delta=0.025$ each) lowers 2-year SP-UCB regret from $197.7$ to $177.1\pm 3.8$ (known, 0/200 violations through year 8) and from $148.2$ to $140.6\pm 4.0$ (fitted, 1/200 violations through year 2 and 2/200 through year 8, within $\delta=0.05$). Standalone predictable contrasts (0/200 violations under known dynamics; 1/200 at year 2 and 3/200 through year 8 under uninflated fitted dynamics) push the best--second standard-error multiplier down to $5.25$--$5.66$---strictly below the fixed-sample all-direction floor $(\chi^2_{30,0.95})^{1/2}=6.62$---cutting median certified top-two separation by 42\%: from $1{,}571$ days ($4.3$\,yr) to $914$ days ($2.5$\,yr; $92.5\%$ separated by year 4 vs.\ $37.0\%$ for MS) under known dynamics, and from $985$ days ($2.7$\,yr) to $569$ days ($1.6$\,yr; $63.5\%$ separated within 2 years and $97.5\%$ by year 4) under fitted dynamics.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Half-width} & \multicolumn{2}{c}{Separated} & Viol.\ \\
+Model & Horizon & Regret & MS & Pred & MS & Pred & P / C \\
+\midrule
+Known & 2\,yr (730\,d)  & $177.1\pm 3.8$ & 0.200 & \textbf{0.157} & 1.0\%  & \textbf{20.0\%} & 0 / 0 \\
+Known & 4\,yr (1460\,d) & $221.2\pm 4.6$ & 0.140 & \textbf{0.109} & 37.0\% & \textbf{92.5\%} & 0 / 0 \\
+Known & 8\,yr (2920\,d) & $267.9\pm 5.8$ & 0.096 & \textbf{0.076} & 100\%  & \textbf{100\%}  & 0 / 0 \\
+Fitted & 2\,yr (730\,d)  & $140.6\pm 4.0$ & 0.161 & \textbf{0.125} & 18.0\% & \textbf{63.5\%} & 1 / 1 \\
+Fitted & 4\,yr (1460\,d) & $173.2\pm 5.2$ & 0.112 & \textbf{0.087} & 82.5\% & \textbf{97.5\%} & 3 / 2 \\
+Fitted & 8\,yr (2920\,d) & $209.7\pm 6.3$ & 0.077 & \textbf{0.061} & 100\%  & \textbf{100\%}  & 3 / 2 \\
+\bottomrule
+\end{tabular}
+\caption{Wikipedia-calibrated worlds ($k=5$, 200 worlds per model, true top-two gap $0.135$): SP-UCB regret ($\pm 1.96$\,SE) under intersected MS + Predictable bounds (Comb), mean best--second contrast half-width, share of worlds with certified top-two separation ($\delta=0.05$), and cumulative anytime violations out of 200 across all $|\mathcal V|=471$ bounds for standalone Pred (P) and Comb (C). Pred standard-error multipliers are $5.66\to 5.30$ (known) and $5.51\to 5.25$ (fitted), below $(\chi^2_{30,0.95})^{1/2}=6.62$.}\label{tab:pred-contrast}
+\end{table}
+
+\paragraph{Explicit social friendships versus niche co-listening on Last.fm.}
+KuaiRec's logged social network covered only 80 evaluation users (47 edges), leaving explicit user-declared friendships untested. On HetRec 2011 Last.fm~\cite{cantador2011hetrec} (1{,}446 active users, top $K=100$ evaluation artists, 9{,}780 bidirectional friendship edges; behavioral \texttt{U-colisten} and \texttt{U-tag} 10-NN graphs built strictly on artists ranked $>300$, \texttt{cal90} calibrated on artists $101$--$300$; Figure~\ref{fig:pred-lastfm}c, Table~\ref{tab:lastfm}), explicit friendships (\texttt{U-social}) exhibit clear taste homophily (smoothness quotient $0.853$ vs.\ $0.982$ rewired; double-centered correlation $0.248$ vs.\ $0.052$), yet in Setting B ($n=250$ held-out users, $T=75{,}000$, 8 instances) social-graph TS ($0.776\times$ per-user TS) edges its rewiring ($0.803\times$, $-3.4\%$) while trailing graph-free empirical-Bayes shrinkage ($0.554\times$), and uncertified social cluster pooling hurts ($1.278\times$, vs.\ $0.964\times$ with oracle widths, $0.901\times$ matched KL-UCB). By contrast, held-out artist co-listening (\texttt{U-colisten}, quotient $0.774$, double-centered correlation $0.284$) reaches $0.492\times$ [$0.477,0.507$], beating population shrinkage by $11.2\%$ [$8.9\%,13.5\%$]. Thus strong niche homophily---unlike general social ties or mass-appeal short-video graphs---can surpass graph-free shrinkage.
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Last.fm graph / policy & Quot.\ (real/rew.) & Taste corr. & Regret / per-user TS \\
+\midrule
+Empirical-Bayes shrinkage (complete) & -- & -- & $0.554\ [0.541,0.567]$ \\
+\texttt{U-social} friendships, Graph TS & $0.853 / 0.982$ & $0.248$ & $0.776\ [0.754,0.798]$ \\
+\texttt{U-social} rewired, Graph TS & -- & $0.052$ & $0.803\ [0.790,0.817]$ \\
+\texttt{U-tag} (held-out tags), Graph TS & $0.886 / 1.009$ & $0.140$ & $0.708\ [0.687,0.730]$ \\
+\texttt{U-colisten} (held-out artists), Graph TS & $0.774 / 1.044$ & $0.284$ & $\mathbf{0.492}\ [0.477,0.507]$ \\
+\texttt{U-social} cluster, zero width & -- & -- & $1.278\ [1.265,1.292]$ \\
+\texttt{U-social} cluster, \texttt{cal90} & -- & -- & $1.073\ [1.068,1.079]$ \\
+\texttt{U-social} cluster, oracle width & -- & -- & $0.964\ [0.958,0.971]$ \\
+\texttt{U-colisten} cluster, oracle width & -- & -- & $0.905\ [0.897,0.914]$ \\
+\bottomrule
+\end{tabular}
+\caption{HetRec 2011 Last.fm user-graph alignment (1{,}446 users, $K=100$ artists) and Setting B regret ratios ($n=250$, $T=75{,}000$, 8 instances, $\lambda=10$).}\label{tab:lastfm}
+\end{table}
